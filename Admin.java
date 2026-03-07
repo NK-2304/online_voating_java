@@ -28,7 +28,6 @@ public class Admin extends User {
 
     public void handleAddCandidate(ElectionRegistry registry, Scanner sc) {
         System.out.print("Enter the name of the new Candidate: ");
-        sc.nextLine();
         String candidateName = sc.nextLine();
 
         registry.addCandidate(candidateName);
