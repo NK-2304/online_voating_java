@@ -15,7 +15,7 @@ public class Main {
         // initial voter
         registry.registerVoter("nk1234", "1234");
 
-        System.out.println("--- WELCOME TO SECURE-VOTE SYSTEM ---");
+        System.out.println("--- WELCOME TO G-8 VOTEING SYSTEM ---");
 
         // outer loop..
         boolean isRunning = true;
@@ -68,7 +68,7 @@ public class Main {
 
             if (user.verifyOTP(otp)) {
                 System.out.println("[SUCCESS] Identity Verified.");
-                sessionLoop(user, registry, sc);
+                executeLoop(user, registry, sc);
             } else {
                 System.out.println("[FAILED] Invalid OTP. Login failed !!.");
             }
@@ -78,29 +78,10 @@ public class Main {
     }
 
     // inner loop..
-    private static void sessionLoop(User user, ElectionRegistry registry, Scanner sc) {
-        boolean loggedIn = true;
-        while (loggedIn) {
+    private static void executeLoop(User user, ElectionRegistry registry, Scanner sc) {
+        while (user.getisLoggedIn()) {
             user.showMenu();
-            int opt = sc.nextInt();
-
-            if (user instanceof Admin) {
-                Admin admin = (Admin) user;
-                switch (opt) {
-                    case 1 -> admin.handleVoterRegistration(registry, sc);
-                    case 2 -> admin.handleAddCandidate(registry, sc);
-                    case 3 -> admin.handleViewResults(registry);
-                    case 4 -> loggedIn = false;
-                }
-
-            } else if (user instanceof Voter) {
-                Voter voter = (Voter) user;
-                switch (opt) {
-                    case 1 -> voter.handleVoting(registry, sc, voter.getUserName());
-                    case 2 -> voter.dispVotingStatus();
-                    case 3 -> loggedIn = false;
-                }
-            }
+            user.execute(registry, sc);
         }
         System.out.println("Logged out successfully..");
     }

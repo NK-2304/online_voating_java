@@ -1,10 +1,12 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public abstract class User implements Authenticatable {
 
     private String userName;
     private String password;
     private String generatedOTP;
+    private Boolean isLoggedIn = true;
 
     public User(String userName, String password) {
         this.userName = userName;
@@ -13,8 +15,18 @@ public abstract class User implements Authenticatable {
 
     abstract void showMenu();
 
+    abstract void execute(ElectionRegistry registry, Scanner sc);
+
     public String getUserName() {
         return this.userName;
+    }
+
+    public boolean getisLoggedIn() {
+        return this.isLoggedIn;
+    }
+
+    public boolean setisLoggedIn(boolean a) {
+        return this.isLoggedIn = a;
     }
 
     @Override

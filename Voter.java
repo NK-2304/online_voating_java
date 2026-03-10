@@ -14,7 +14,18 @@ public class Voter extends User {
         System.out.println("1. Cast your Vote");
         System.out.println("2. Check My Voting Status");
         System.out.println("3. Logout");
+    }
+
+    @Override
+    public void execute(ElectionRegistry registry, Scanner sc) {
         System.out.print("Please enter an option: ");
+        int opt = sc.nextInt();
+        switch (opt) {
+            case 1 -> handleVoting(registry, sc, getUserName());
+            case 2 -> dispVotingStatus();
+            case 3 -> setisLoggedIn(false);
+        }
+
     }
 
     public void handleVoting(ElectionRegistry registry, Scanner sc, String voterName) {

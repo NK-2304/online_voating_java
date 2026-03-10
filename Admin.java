@@ -16,6 +16,17 @@ public class Admin extends User {
         System.out.print("Please enter an option: ");
     }
 
+    @Override
+    public void execute(ElectionRegistry registry, Scanner sc) {
+        int opt = sc.nextInt();
+        switch (opt) {
+            case 1 -> handleVoterRegistration(registry, sc);
+            case 2 -> handleAddCandidate(registry, sc);
+            case 3 -> handleViewResults(registry);
+            case 4 -> setisLoggedIn(false);
+        }
+    }
+
     public void handleVoterRegistration(ElectionRegistry registry, Scanner sc) {
         System.out.print("Enter Username for new Voter: ");
         String name = sc.next();
